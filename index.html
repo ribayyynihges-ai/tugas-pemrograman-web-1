@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfcfe" id="metaTheme">
+<meta name="description" content="Birawa — ruang elegan untuk merencanakan hari pernikahan impian. Checklist, budget, tamu, vendor, rundown, dan undangan digital dalam satu tempat.">
+<title>Birawa — Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/birawa-rings.webp">
+<link rel="preload" as="image" href="assets/wedding-hero.webp">
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.5 9.4V20.5h13V9.4"/><path d="M10 20.5v-5.8h4v5.8"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2l1.7 5.1 5.1 1.7-5.1 1.7L12 16.8l-1.7-5.1L5.2 10l5.1-1.7z"/><path d="M18.6 15.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.4-7.2-9.2a3.9 3.9 0 0 1 7.2-2.2 3.9 3.9 0 0 1 7.2 2.2c0 4.8-7.2 9.2-7.2 9.2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19.2 7"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M9.5 6h11M9.5 12h11M9.5 18h11"/><path d="M3.5 6l1 1 2-2.2M3.5 12l1 1 2-2.2M3.5 18l1 1 2-2.2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.4 20a5.6 5.6 0 0 1 11.2 0"/><path d="M16 5.4a3 3 0 0 1 0 5.7M17.2 14.8a5.4 5.4 0 0 1 3.4 5.2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.2"/><path d="M3 9.4h18"/><circle cx="17" cy="14.6" r="1.1"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.2" width="18" height="12.8" rx="2"/><path d="M9 7.2V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4v1.8M3 12.4h18M10 12.4v2.2h4v-2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 6.8V12l3.4 2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><circle cx="8.4" cy="9.2" r="1.5"/><path d="M4 17.4l5-5 4 4 2-2 5 5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.4 7.2 12 13l8.6-5.8"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5.5 3h13v18l-2.6-1.8-2.2 1.8-2.2-1.8-2.2 1.8-2.2-1.8L5.5 21z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9.5M18.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6.2 7l.9 14h9.8l.9-14"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19 9.2 14.8 5 4 15.8z"/><path d="M13.4 6.4l4.2 4.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H5V9h14v8h-2M7 13.5h10V21H7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 1 1 9.4 4 7 7 0 0 0 20 14.6z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.2a6 6 0 0 0-12 0c0 6.6-2.6 7-2.6 8.8h17.2c0-1.8-2.6-2.2-2.6-8.8z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 20H5V4h9M17 8l4 4-4 4M21 12H9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M12 14h2M16.5 14h.01M7.5 17.5h2M12 17.5h2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.2" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="18.8" r="2.4"/><path d="M8.2 10.9l7.6-4.5M8.2 13.1l7.6 4.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M16 8.5V6.2A2.2 2.2 0 0 0 13.8 4H6.2A2.2 2.2 0 0 0 4 6.2v7.6a2.2 2.2 0 0 0 2.2 2.2H8.5"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.6a8 8 0 0 1-11.7 7.2L4 20.5l1.7-5A8 8 0 1 1 21 11.6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5M12 7.6v.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.4 21 20H3z"/><path d="M12 9v5M12 17v.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.6 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17.3l-5.5 3.1 1.3-6.2L3.1 9.9l6.3-.7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 19l-7-7 7-7M20 12H4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h16M7 12h10M10 18.5h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12S5.8 6 12 6s9.8 6 9.8 6-3.6 6-9.8 6-9.8-6-9.8-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 4h3.6l1.8 4.6-2.4 1.5a11.7 11.7 0 0 0 5.7 5.7l1.5-2.4L20 15.2v3.6a2 2 0 0 1-2.2 2A16 16 0 0 1 3.2 6.2 2 2 0 0 1 5.2 4z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.8a2 2 0 0 0 0-4h-.8a2 2 0 0 1 0-4H16a4.5 4.5 0 0 0 4.5-4.5A6 6 0 0 0 12 3z"/><circle cx="7.6" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="14" cy="7.2" r=".8"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 9h16M6 9V6.5A1.5 1.5 0 0 1 7.5 5h9A1.5 1.5 0 0 1 18 6.5V9"/><path d="M6.5 9v9M17.5 9v9M3.5 18h4M16.5 18h4"/><path d="M9 13h6"/></symbol>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="loader-backdrop loader-backdrop-a"></span>
+  <span class="loader-backdrop loader-backdrop-b"></span>
+  <span class="loader-frame"></span>
+  <span class="loader-frame loader-frame-inner"></span>
+  <span class="loader-bloom loader-bloom-a" aria-hidden="true"></span>
+  <span class="loader-bloom loader-bloom-b" aria-hidden="true"></span>
+  <span class="loader-spark loader-spark-a" aria-hidden="true">✦</span>
+  <span class="loader-spark loader-spark-b" aria-hidden="true">✦</span>
+  <span class="loader-spark loader-spark-c" aria-hidden="true">✦</span>
+  <span class="loader-spark loader-spark-d" aria-hidden="true">✦</span>
+  <div class="loader-emblem">
+    <span class="loader-orbit loader-orbit-a" aria-hidden="true"></span>
+    <span class="loader-orbit loader-orbit-b" aria-hidden="true"></span>
+    <span class="loader-orbit loader-orbit-c" aria-hidden="true"></span>
+    <span class="loader-petal loader-petal-a" aria-hidden="true"></span>
+    <span class="loader-petal loader-petal-b" aria-hidden="true"></span>
+    <img class="loader-ring" src="assets/birawa-rings.webp" alt="" width="240" height="240" fetchpriority="high">
+    <span class="loader-floating loader-floating-a" aria-hidden="true">✧</span>
+    <span class="loader-floating loader-floating-b" aria-hidden="true">❤</span>
+    <span class="loader-floating loader-floating-c" aria-hidden="true">✦</span>
+  </div>
+  <div class="loader-copy">
+    <div class="loader-kicker">Luxury Wedding Experience</div>
+    <div class="loader-name">BIRAWA</div>
+    <div class="loader-sub">WEDDING PLANNER &amp; CURATED CELEBRATION STUDIO</div>
+    <p class="loader-note">Menyusun pengalaman pernikahan premium dengan perpaduan venue mewah, dekorasi artistik, dan dashboard perencanaan yang terasa eksklusif.</p>
+    <div class="loader-track"><i id="loaderTrackBar"></i></div>
+    <div class="loader-progress"><strong id="loaderPercent">0%</strong><span id="loaderStage">Menyiapkan pengalaman Birawa…</span></div>
+    <div class="loader-chip-row" aria-hidden="true"><span>Venue Premium</span><span>Luxury Styling</span><span>Planner Dashboard</span></div>
+    <small class="loader-message" id="loaderMessage">Menata inspirasi, venue, busana, dan detail pernikahanmu…</small>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ PUBLIC SITE ============ -->
+<header class="site-header" id="topbar">
+  <a class="brand" href="#home" aria-label="Birawa Wedding Planner, ke beranda">
+    <span class="brand-symbol">B</span>
+    <span><b>birawa</b><small>WEDDING PLANNER</small></span>
+  </a>
+  <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+    <a href="#home" class="nav-link">Beranda</a>
+    <a href="#fitur" class="nav-link">Fitur</a>
+    <a href="#inspirasi" class="nav-link">Inspirasi</a>
+    <a href="#koleksi" class="nav-link">Koleksi</a>
+    <a href="#venue" class="nav-link">Venue</a>
+    <a href="#paket" class="nav-link">Paket</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+      <svg class="ic ic-sun"><use href="#i-sun"></use></svg>
+      <svg class="ic ic-moon"><use href="#i-moon"></use></svg>
+    </button>
+    <button class="btn btn-ghost" id="loginOpen" type="button" aria-haspopup="dialog">Masuk</button>
+    <button class="btn btn-primary" id="registerOpen" type="button">Mulai Merencanakan <svg class="ic"><use href="#i-arrow"></use></svg></button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+      <svg class="ic"><use href="#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<main id="publicPage">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-image is-active" src="assets/wedding-hero.webp" alt="" fetchpriority="high" width="1600" height="900">
+      <img class="hero-image" src="assets/photo-1519741497674-611481863552.jpg" alt="" width="1600" height="900">
+      <img class="hero-image" src="assets/photo-1519167758481-83f550bb49b3.jpg" alt="" width="1600" height="900">
+    </div>
+    <div class="hero-decor" aria-hidden="true">
+      <span class="hero-orb hero-orb-a"></span>
+      <span class="hero-orb hero-orb-b"></span>
+      <span class="hero-float hero-float-a">✦</span>
+      <span class="hero-float hero-float-b">✧</span>
+      <span class="hero-float hero-float-c">❤</span>
+      <span class="hero-tag"><i class="hero-tag-dot"></i> Luxury planning <b>·</b> Curated venue <b>·</b> Bridal styling</span>
+      <div class="hero-slide-dots" id="heroDots"><button class="is-active" type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> THE ART OF A BEAUTIFUL BEGINNING</div>
+      <h1>Rancang hari<br><em>bahagiamu.</em></h1>
+      <p class="hero-desc">Setiap detail punya cerita. Rangkai tema, venue, busana, anggaran, dan daftar tamu dalam satu ruang perencanaan yang elegan, modern, dan terasa premium dari awal hingga hari H.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" id="heroStart" type="button">Mulai merencanakan <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <a class="under-link" href="#koleksi">Lihat koleksi <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-badges"><span><b>20+</b> venue &amp; aula</span><span><b>20</b> tema dekorasi</span><span><b>22</b> busana premium</span></div>
+    </div>
+  </section>
+
+  <div class="planning-links" aria-label="Fitur utama">
+    <a href="#fitur" data-launch="checklist"><svg class="ic" aria-hidden="true"><use href="#i-checklist"></use></svg> Checklist</a>
+    <a href="#fitur" data-launch="budget"><svg class="ic" aria-hidden="true"><use href="#i-wallet"></use></svg> Anggaran</a>
+    <a href="#fitur" data-launch="guests"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg> Daftar tamu</a>
+    <a href="#fitur" data-launch="invite"><svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg> Undangan digital</a>
+  </div>
+
+  <section class="lux-strip reveal" aria-label="Signature highlights Birawa">
+    <article><small>SIGNATURE EXPERIENCE</small><strong>Luxury Planning</strong><p>Konsep, koordinasi, dan pengelolaan acara dalam satu ekosistem premium.</p></article>
+    <article><small>CURATED COLLECTION</small><strong>Venue &amp; Theme Ready</strong><p>Inspirasi venue, aula, busana, dan dekorasi disusun rapi agar lebih mudah dibandingkan.</p></article>
+    <article><small>PRIVATE WORKSPACE</small><strong>Smart Wedding Dashboard</strong><p>Kelola checklist, tamu, vendor, pembayaran, hingga undangan digital secara terpusat.</p></article>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="fitur">
+        <div class="intro-head reveal">
+      <h2>Semua rencana,<br><em>satu tempat.</em></h2>
+      <p>Persiapan pernikahan terdiri dari banyak detail. Kami bantu menyusunnya agar kamu bisa menikmati prosesnya, bukan hanya mengejar daftar tugasnya.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card feature-main reveal">
+        <div class="feature-top"><span class="feature-icon"><svg class="ic"><use href="#i-checklist"></use></svg></span></div>
+        <h3>Checklist<br>Hari Bahagia</h3>
+        <p>Atur tugas, tentukan prioritas dan tenggat, lalu tandai setiap progres dengan mudah.</p>
+        <a href="#fitur" class="feature-go" data-launch="checklist">Kelola checklist <b>↗</b></a>
+        <div class="mini-checks">
+          <i>✓</i><span>Choose the venue</span>
+          <i>✓</i><span>Meet the photographer</span>
+          <i></i><span>Send invitations</span>
+          <i></i><span>Final fitting</span>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><svg class="ic"><use href="#i-wallet"></use></svg></span></div>
+        <h3>Budget<br>Terkendali</h3>
+        <p>Pantau anggaran, catat pengeluaran per kategori, dan lihat sisa dana secara real-time.</p>
+        <a href="#fitur" class="feature-go" data-launch="budget">Atur anggaran <b>↗</b></a>
+        <div class="donut-art"><div><b>72%</b><small>PLANNED</small></div></div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><svg class="ic"><use href="#i-users"></use></svg></span></div>
+        <h3>Daftar Tamu<br>dan RSVP</h3>
+        <p>Catat tamu undangan, kelompok keluarga, konfirmasi kehadiran, hingga pembagian meja.</p>
+        <a href="#fitur" class="feature-go" data-launch="guests">Kelola tamu <b>↗</b></a>
+        <div class="guest-bubbles"><i>R</i><i>A</i><i>M</i><i>+</i></div>
+      </article>
+      <article class="feature-card feature-wide reveal">
+        <div class="feature-top"><span class="feature-icon"><svg class="ic"><use href="#i-sparkle"></use></svg></span></div>
+        <h3>Bangun Wedding Story-mu</h3>
+        <p>Susun vendor, rundown, moodboard, denah tempat duduk, dan undangan digital dalam satu workspace yang rapi.</p>
+        <a href="#fitur" class="feature-go" data-launch="overview">Jelajahi workspace <b>↗</b></a>
+        <div class="wide-art"><span>THE CEREMONY</span><span>THE FLOWERS</span><span>THE MOMENTS</span><span>THE CELEBRATION</span></div>
+      </article>
+    </div>
+    <div class="mini-features reveal">
+      <div><svg class="ic"><use href="#i-image"></use></svg><b>Moodboard</b><span>Kumpulkan referensi visual.</span></div>
+      <div><svg class="ic"><use href="#i-table"></use></svg><b>Seating chart</b><span>Atur meja dan tamu.</span></div>
+      <div><svg class="ic"><use href="#i-mail"></use></svg><b>Undangan digital</b><span>Bagikan lewat satu tautan.</span></div>
+      <div><svg class="ic"><use href="#i-download"></use></svg><b>Ekspor &amp; cetak</b><span>Backup data kapan saja.</span></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery-section" id="inspirasi">
+        <div class="section-title reveal">
+      <h2>Ide-ide untuk<br><em>hari yang satu ini.</em></h2>
+      <p>Pilih kategori untuk menemukan referensi venue, dekorasi, busana, atau jamuan. Buka foto untuk melihat detailnya.</p>
+    </div>
+    <div class="gallery-filters reveal" role="group" aria-label="Filter galeri">
+      <button class="chip active" data-filter="all" aria-pressed="true" type="button">Semua</button>
+      <button class="chip" data-filter="venue" aria-pressed="false" type="button">Venue</button>
+      <button class="chip" data-filter="dekorasi" aria-pressed="false" type="button">Dekorasi</button>
+      <button class="chip" data-filter="busana" aria-pressed="false" type="button">Busana</button>
+      <button class="chip" data-filter="akad" aria-pressed="false" type="button">Akad &amp; pemberkatan</button>
+      <button class="chip" data-filter="jamuan" aria-pressed="false" type="button">Jamuan</button>
+      <button class="chip" data-filter="detail" aria-pressed="false" type="button">Detail</button>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <figure class="gallery-item" data-cat="akad" data-title="Upacara di tepi laut" data-img="assets/wedding-hero.webp" tabindex="0" role="button" aria-label="Lihat foto upacara di tepi laut">
+        <span class="gallery-img gallery-wedding"></span>
+        <figcaption><small>AKAD &amp; PEMBERKATAN</small><b>Upacara di tepi laut</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="venue" data-title="The Grand Venue" data-img="assets/photo-1519741497674-611481863552.jpg" tabindex="0" role="button" aria-label="Lihat foto The Grand Venue">
+        <span class="gallery-img" style="background-image:url('assets/photo-1519741497674-611481863552.jpg')"></span>
+        <figcaption><small>VENUE</small><b>The Grand Venue</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="Lush Floral Arch" data-img="assets/photo-1497250681960-ef046c08a56e.jpg" tabindex="0" role="button" aria-label="Lihat foto Lush Floral Arch">
+        <span class="gallery-img" style="background-image:url('assets/photo-1497250681960-ef046c08a56e.jpg')"></span>
+        <figcaption><small>DEKORASI</small><b>Lush Floral Arch</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="detail" data-title="The Little Details" data-img="assets/photo-1511285560929-80b456fea0bc.jpg" tabindex="0" role="button" aria-label="Lihat foto The Little Details">
+        <span class="gallery-img" style="background-image:url('assets/photo-1511285560929-80b456fea0bc.jpg')"></span>
+        <figcaption><small>DETAIL</small><b>The Little Details</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="jamuan" data-title="An Elegant Table" data-img="assets/photo-1519167758481-83f550bb49b3.jpg" tabindex="0" role="button" aria-label="Lihat foto An Elegant Table">
+        <span class="gallery-img" style="background-image:url('assets/photo-1519167758481-83f550bb49b3.jpg')"></span>
+        <figcaption><small>JAMUAN</small><b>An Elegant Table</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="busana" data-title="Bridal Moments" data-img="assets/photo-1537633552985-df8429e8048b.jpg" tabindex="0" role="button" aria-label="Lihat foto Bridal Moments">
+        <span class="gallery-img" style="background-image:url('assets/photo-1537633552985-df8429e8048b.jpg')"></span>
+        <figcaption><small>BUSANA</small><b>Bridal Moments</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="A Dream Celebration" data-img="assets/photo-1464366400600-7168b8af9bc3.jpg" tabindex="0" role="button" aria-label="Lihat foto A Dream Celebration">
+        <span class="gallery-img" style="background-image:url('assets/photo-1464366400600-7168b8af9bc3.jpg')"></span>
+        <figcaption><small>DEKORASI</small><b>A Dream Celebration</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="akad" data-title="The Vows" data-img="assets/photo-1519225421980-715cb0215aed.jpg" tabindex="0" role="button" aria-label="Lihat foto The Vows">
+        <span class="gallery-img" style="background-image:url('assets/photo-1519225421980-715cb0215aed.jpg')"></span>
+        <figcaption><small>AKAD &amp; PEMBERKATAN</small><b>The Vows</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="busana" data-title="Something New" data-img="assets/photo-1523438885200-e635ba2c371e.jpg" tabindex="0" role="button" aria-label="Lihat foto Something New">
+        <span class="gallery-img" style="background-image:url('assets/photo-1523438885200-e635ba2c371e.jpg')"></span>
+        <figcaption><small>BUSANA</small><b>Something New</b></figcaption>
+      </figure>
+    
+      <figure class="gallery-item" data-cat="venue" data-title="Royal Ballroom Reception" data-img="assets/venue-curation-01.webp" tabindex="0" role="button" aria-label="Lihat foto Royal Ballroom Reception">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-01.webp')"></span>
+        <figcaption><small>VENUE</small><b>Royal Ballroom Reception</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="Sakura Garden Ceremony" data-img="assets/theme-curation-02.webp" tabindex="0" role="button" aria-label="Lihat foto Sakura Garden Ceremony">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-02.webp')"></span>
+        <figcaption><small>DEKORASI</small><b>Sakura Garden Ceremony</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="akad" data-title="Azure Seaside Vows" data-img="assets/venue-curation-03.webp" tabindex="0" role="button" aria-label="Lihat foto Azure Seaside Vows">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-03.webp')"></span>
+        <figcaption><small>AKAD & PEMBERKATAN</small><b>Azure Seaside Vows</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="jamuan" data-title="The Glasshouse Celebration" data-img="assets/theme-curation-04.webp" tabindex="0" role="button" aria-label="Lihat foto The Glasshouse Celebration">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-04.webp')"></span>
+        <figcaption><small>JAMUAN</small><b>The Glasshouse Celebration</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="detail" data-title="Heritage Hall Reception" data-img="assets/venue-curation-05.webp" tabindex="0" role="button" aria-label="Lihat foto Heritage Hall Reception">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-05.webp')"></span>
+        <figcaption><small>DETAIL</small><b>Heritage Hall Reception</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="busana" data-title="Ivory Floral Canopy" data-img="assets/theme-curation-06.webp" tabindex="0" role="button" aria-label="Lihat foto Ivory Floral Canopy">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-06.webp')"></span>
+        <figcaption><small>BUSANA</small><b>Ivory Floral Canopy</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="venue" data-title="Candlelight Dinner" data-img="assets/venue-curation-07.webp" tabindex="0" role="button" aria-label="Lihat foto Candlelight Dinner">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-07.webp')"></span>
+        <figcaption><small>VENUE</small><b>Candlelight Dinner</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="Pearl Bridal Details" data-img="assets/theme-curation-08.webp" tabindex="0" role="button" aria-label="Lihat foto Pearl Bridal Details">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-08.webp')"></span>
+        <figcaption><small>DEKORASI</small><b>Pearl Bridal Details</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="akad" data-title="Grand Convention Setting" data-img="assets/venue-curation-09.webp" tabindex="0" role="button" aria-label="Lihat foto Grand Convention Setting">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-09.webp')"></span>
+        <figcaption><small>AKAD & PEMBERKATAN</small><b>Grand Convention Setting</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="jamuan" data-title="Sunset Lawn Ceremony" data-img="assets/theme-curation-10.webp" tabindex="0" role="button" aria-label="Lihat foto Sunset Lawn Ceremony">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-10.webp')"></span>
+        <figcaption><small>JAMUAN</small><b>Sunset Lawn Ceremony</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="detail" data-title="Regal Nusantara Stage" data-img="assets/venue-curation-11.webp" tabindex="0" role="button" aria-label="Lihat foto Regal Nusantara Stage">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-11.webp')"></span>
+        <figcaption><small>DETAIL</small><b>Regal Nusantara Stage</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="busana" data-title="Champagne Table Styling" data-img="assets/theme-curation-12.webp" tabindex="0" role="button" aria-label="Lihat foto Champagne Table Styling">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-12.webp')"></span>
+        <figcaption><small>BUSANA</small><b>Champagne Table Styling</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="venue" data-title="Magnolia Garden Arch" data-img="assets/venue-curation-13.webp" tabindex="0" role="button" aria-label="Lihat foto Magnolia Garden Arch">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-13.webp')"></span>
+        <figcaption><small>VENUE</small><b>Magnolia Garden Arch</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="Midnight Ballroom" data-img="assets/theme-curation-14.webp" tabindex="0" role="button" aria-label="Lihat foto Midnight Ballroom">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-14.webp')"></span>
+        <figcaption><small>DEKORASI</small><b>Midnight Ballroom</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="akad" data-title="The Bridal Entrance" data-img="assets/venue-curation-15.webp" tabindex="0" role="button" aria-label="Lihat foto The Bridal Entrance">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-15.webp')"></span>
+        <figcaption><small>AKAD & PEMBERKATAN</small><b>The Bridal Entrance</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="jamuan" data-title="Elegant Reception Hall" data-img="assets/theme-curation-16.webp" tabindex="0" role="button" aria-label="Lihat foto Elegant Reception Hall">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-16.webp')"></span>
+        <figcaption><small>JAMUAN</small><b>Elegant Reception Hall</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="detail" data-title="Botanical Wedding" data-img="assets/venue-curation-17.webp" tabindex="0" role="button" aria-label="Lihat foto Botanical Wedding">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-17.webp')"></span>
+        <figcaption><small>DETAIL</small><b>Botanical Wedding</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="busana" data-title="Golden Hour Celebration" data-img="assets/theme-curation-18.webp" tabindex="0" role="button" aria-label="Lihat foto Golden Hour Celebration">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-18.webp')"></span>
+        <figcaption><small>BUSANA</small><b>Golden Hour Celebration</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="venue" data-title="Modern White Stage" data-img="assets/venue-curation-19.webp" tabindex="0" role="button" aria-label="Lihat foto Modern White Stage">
+        <span class="gallery-img" style="background-image:url('assets/venue-curation-19.webp')"></span>
+        <figcaption><small>VENUE</small><b>Modern White Stage</b></figcaption>
+      </figure>
+      <figure class="gallery-item" data-cat="dekorasi" data-title="A Moment to Remember" data-img="assets/theme-curation-20.webp" tabindex="0" role="button" aria-label="Lihat foto A Moment to Remember">
+        <span class="gallery-img" style="background-image:url('assets/theme-curation-20.webp')"></span>
+        <figcaption><small>DEKORASI</small><b>A Moment to Remember</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="quote-photo" role="img" aria-label="Momen pengantin"></div>
+    <div class="quote-copy reveal">
+      <span class="eyebrow">A NOTE TO REMEMBER</span>
+      <h2>“Bukan sekadar hari yang indah, tetapi cerita yang <em>akan selalu dikenang.</em>”</h2>
+      <p>Every detail matters when it tells your story.</p>
+      <span class="signature">With love, Birawa</span>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section" id="cara">
+        <div class="section-title reveal">
+      <h2>Dari “Yes” hingga<br><em>hari istimewa.</em></h2>
+      <p>Mulai dari hal sederhana. Selesaikan satu per satu.</p>
+    </div>
+    <div class="step-grid">
+      <article class="reveal"><span>01</span><div><svg class="ic"><use href="#i-heart"></use></svg></div><h3>Buat akunmu</h3><p>Buat ruang perencanaan privat untuk menyimpan semua ide dan rencana. Tidak perlu kartu kredit.</p></article>
+      <article class="reveal"><span>02</span><div><svg class="ic"><use href="#i-edit"></use></svg></div><h3>Susun rencana</h3><p>Tambahkan tanggal, anggaran, tamu, vendor, dan detail acara sesuai impianmu.</p></article>
+      <article class="reveal"><span>03</span><div><svg class="ic"><use href="#i-sparkle"></use></svg></div><h3>Nikmati prosesnya</h3><p>Pantau progres dan countdown hingga hari yang paling dinanti tiba.</p></article>
+    </div>
+  </section>
+
+  <section class="section studio-section" id="koleksi">
+    <div class="section-title reveal">
+      <h2>Tema &amp; <em>busana.</em></h2>
+      <p>Pilih satu konsep dekorasi, lalu padukan dengan busana kedua mempelai. Harga tema dekorasi dan sewa busana pada katalog merupakan estimasi ilustratif dan dihitung terpisah dari paket perencana digital.</p>
+    </div>
+    <div id="publicCollection"></div>
+  </section>
+
+  <section class="section venue-curation" id="venue">
+    <div class="section-title reveal">
+      <h2>Venue &amp; <em>aula pilihan.</em></h2>
+      <p>Jelajahi inspirasi ballroom hotel, convention hall, garden pavilion, hingga private estate. Setiap kartu disusun agar informasi kapasitas, aula, fasilitas, dan estimasi biaya mudah dibandingkan.</p>
+    </div>
+    <div class="venue-curation-note reveal">
+      <span>CURATED BY BIRAWA</span>
+      <p>Mulai dari ballroom hotel, gedung eksklusif, garden venue, hingga chapel modern. Gunakan daftar ini sebagai inspirasi awal saat menentukan lokasi dan konsep resepsi. Nama venue, fasilitas, dan nominal pada katalog merupakan contoh kurasi untuk demonstrasi website, bukan penawaran resmi dari pengelola venue.</p>
+    </div>
+    <div id="publicVenueCollection"></div><p class="fine-print">Katalog inspirasi Birawa: nama tempat dan estimasi harga adalah contoh perencanaan, bukan konfirmasi ketersediaan atau penawaran resmi. Foto referensi eksternal tetap tunduk pada hak cipta pemiliknya.</p>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section packages" id="paket">
+    <div class="section-title reveal">
+      <h2>Pilih paket<br><em>sesuai kebutuhan.</em></h2>
+      <p>Mulai dari paket dasar hingga layanan perencanaan premium. Kami perbarui tampilannya agar terasa lebih eksklusif, dengan positioning harga yang lebih selaras dengan pengalaman luxury Birawa.</p>
+    </div>
+    <div class="package-grid">
+      <article class="package reveal">
+        <span class="package-overline">THE BEGINNING</span>
+        <h3>Intimate</h3>
+        <p>Untuk persiapan yang sederhana dan manis.</p>
+        <div class="package-price" data-plan-price></div>
+        <ul><li>Checklist persiapan</li><li>Budget planner dasar</li><li>Daftar tamu dan RSVP</li><li>Catatan vendor</li><li>Countdown hari H</li></ul>
+        <button class="btn btn-outline plan-button" type="button" data-plan="Intimate">Pilih Intimate ↗</button>
+      </article>
+      <article class="package package-featured reveal">
+        
+        <span class="package-overline">THE COMPLETE PLAN</span>
+        <h3>Signature</h3>
+        <p>Untuk setiap detail yang ingin tertata secara elegan.</p>
+        <div class="package-price" data-plan-price></div>
+        <ul><li>Semua fitur Intimate</li><li>Pengelolaan daftar tamu</li><li>Budget insight &amp; laporan</li><li>Rundown &amp; denah duduk</li><li>Undangan digital</li><li>Ringkasan siap cetak</li></ul>
+        <button class="btn btn-primary plan-button" type="button" data-plan="Signature">Pilih Signature ↗</button>
+      </article>
+      <article class="package reveal">
+        <span class="package-overline">THE FULL EXPERIENCE</span>
+        <h3>Evermore</h3>
+        <p>Untuk perayaan premium dengan sentuhan concierge.</p>
+        <div class="package-price" data-plan-price></div>
+        <ul><li>Semua fitur Signature</li><li>Moodboard inspirasi</li><li>Seating chart interaktif</li><li>Undangan digital dan RSVP</li><li>Premium recap &amp; backup</li></ul>
+        <button class="btn btn-outline plan-button" type="button" data-plan="Evermore">Pilih Evermore ↗</button>
+      </article>
+    </div>
+    <p class="demo-note">Katalog menampilkan 20 inspirasi venue & aula, 20 konsep dekorasi, serta 22 pilihan busana pria dan wanita. Nama venue, gambar kurasi, fasilitas, dan nominal merupakan referensi ilustratif; ketersediaan serta penawaran final wajib dikonfirmasi kepada penyedia.</p>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials" id="testimoni">
+        <div class="testimonial-wrap reveal">
+      <div class="testimonial-mark" aria-hidden="true">“</div>
+      <div class="testimonial-body">
+        <div class="testimonial-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
+        <blockquote id="tQuote">Birawa membuat persiapan pernikahan kami terasa ringan. Semua detail tersimpan rapi, dan kami bisa fokus menikmati momennya.</blockquote>
+        <div class="testimonial-person">
+          <span class="t-avatar" id="tAvatar">RA</span>
+          <div><b id="tName">Rania &amp; Adit</b><small id="tRole">Menikah · Jakarta, 2026</small></div>
+        </div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="icon-btn" id="tPrev" type="button" aria-label="Testimoni sebelumnya"><svg class="ic"><use href="#i-back"></use></svg></button>
+        <div class="t-dots" id="tDots"></div>
+        <button class="icon-btn" id="tNext" type="button" aria-label="Testimoni berikutnya"><svg class="ic"><use href="#i-arrow"></use></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+        <div class="faq-layout">
+      <div class="faq-intro reveal">
+        <h2>Pertanyaan yang<br><em>sering muncul.</em></h2>
+        <p>Belum menemukan jawabannya? Kirim pesan melalui formulir di bawah, kami akan senang membantu.</p>
+        <a class="under-link" href="#kontak">Hubungi kami <span>↗</span></a>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah data saya aman?</span><i>+</i></button>
+          <div class="faq-a"><p>Semua data demo disimpan di Local Storage browser perangkatmu, bukan di server. Artinya data tidak dikirim ke mana pun, tetapi juga tidak tersinkron antar perangkat. Gunakan fitur backup JSON secara berkala.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah website ini sudah terhubung ke pembayaran nyata?</span><i>+</i></button>
+          <div class="faq-a"><p>Belum. Halaman paket saat ini menampilkan estimasi layanan premium Birawa. Integrasi invoice dan pembayaran digital masih dapat dikembangkan pada tahap backend berikutnya.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah bisa digunakan di HP?</span><i>+</i></button>
+          <div class="faq-a"><p>Bisa. Tampilan website sepenuhnya responsif, termasuk sidebar workspace yang berubah menjadi menu geser pada layar kecil.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Bagaimana cara membagikan undangan digital?</span><i>+</i></button>
+          <div class="faq-a"><p>Buka menu Undangan Digital di workspace, lalu salin tautan atau bagikan langsung melalui WhatsApp. Agar tautan dapat dibuka orang lain, website perlu di-hosting terlebih dahulu.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah data bisa dipindahkan ke perangkat lain?</span><i>+</i></button>
+          <div class="faq-a"><p>Bisa. Gunakan tombol Unduh Backup JSON di menu Pengaturan, lalu impor file tersebut di perangkat lain melalui tombol Impor Backup.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah saya harus membuat akun?</span><i>+</i></button>
+          <div class="faq-a"><p>Akun diperlukan agar rencanamu tersimpan dan bisa dibuka kembali. Kamu juga bisa melihat workspace contoh untuk melihat bagaimana perencanaan bekerja.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontak">
+    <div class="contact-copy reveal">
+      <span class="eyebrow">LET'S TALK ABOUT YOUR DAY</span>
+      <h2>Punya pertanyaan<br>atau ide? <em>Ceritakan.</em></h2>
+      <p>Kami senang mendengar rencanamu. Tinggalkan pesan untuk konsultasi awal, pertanyaan venue, tema, atau arahan wedding planning.</p>
+      <div class="contact-info">
+        <div><span><svg class="ic"><use href="#i-mail"></use></svg></span><div><small>EMAIL</small><b>Birawawedding@gmail.com</b></div></div>
+        <div><span><svg class="ic"><use href="#i-pin"></use></svg></span><div><small>STUDIO</small><b>Jakarta Selatan</b></div></div>
+        <div><span><svg class="ic"><use href="#i-clock"></use></svg></span><div><small>JAM RESPONS</small><b>Setiap hari · 08.00–20.00 WIB</b></div></div>
+      </div>
+    </div>
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="field-row">
+        <div class="field"><label for="cName">Nama lengkap</label><input id="cName" name="name" autocomplete="name" placeholder="Nama kamu" required></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></div>
+      </div>
+      <div class="field"><label for="cTopic">Topik</label>
+        <select id="cTopic" name="topic"><option>Pertanyaan umum</option><option>Paket &amp; harga</option><option>Kerja sama vendor</option><option>Masalah teknis</option></select>
+      </div>
+      <div class="field"><label for="cMessage">Pesan</label><textarea id="cMessage" name="message" rows="4" placeholder="Ceritakan sedikit tentang rencanamu..." required></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit">Kirim Pesan <svg class="ic"><use href="#i-arrow"></use></svg></button>
+      <small class="fine-print">Pesanmu kami tampilkan sebagai catatan awal proyek ini. Saat website dihubungkan ke backend, formulir dapat diarahkan ke email atau dashboard admin.</small>
+    </form>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="reveal">
+      <span class="eyebrow">YOUR STORY DESERVES A BEAUTIFUL PLAN</span>
+      <h2>Let the planning<br>be part of <em>the magic.</em></h2>
+      <p>Hari istimewamu dimulai dari rencana yang penuh makna.</p>
+      <button class="btn btn-white" id="closingStart" type="button">Buat Wedding Space ↗</button>
+    </div>
+    <span class="closing-flower" aria-hidden="true">✧</span>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="#home"><span class="brand-symbol">B</span><span><b>birawa</b><small>WEDDING PLANNER</small></span></a>
+      <p>Direncanakan dengan cinta.<br>Dikenang selamanya.</p><span class="footer-signature">A celebration, thoughtfully curated.</span>
+      <div class="socials" aria-label="Media sosial">
+        <a href="#kontak" aria-label="Instagram">IG</a>
+        <a href="#kontak" aria-label="Pinterest">PT</a>
+        <a href="#kontak" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+    <div class="footer-col"><b>Produk</b><a href="#fitur">Fitur</a><a href="#paket">Paket</a><a href="#inspirasi">Inspirasi</a><a href="#fitur" data-launch="overview">Workspace</a></div>
+    <div class="footer-col"><b>Bantuan</b><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><a href="#faq">Panduan data</a><a href="#faq">Status demo</a></div>
+    <div class="footer-col footer-news">
+      <b>Surat cinta bulanan</b>
+      <p>Tips perencanaan, inspirasi, dan cerita pasangan. Tanpa spam.</p>
+      <form id="newsletterForm" class="newsletter" novalidate>
+        <input type="email" name="email" placeholder="Email kamu" aria-label="Email untuk newsletter" required>
+        <button class="btn btn-primary" type="submit" aria-label="Berlangganan newsletter"><svg class="ic"><use href="#i-arrow"></use></svg></button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>© 2026 BIRAWA · WEDDING PLANNER PROJECT</small>
+    <div><small>Demo akademik · Data lokal</small><a href="#home">Kembali ke atas ↑</a></div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas"><svg class="ic"><use href="#i-down"></use></svg></button>
+
+<!-- ============ WORKSPACE ============ -->
+<div class="workspace hidden" id="workspace">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a class="brand sidebar-brand" href="#home">
+        <span class="brand-symbol">B</span>
+        <span><b>birawa</b><small>WEDDING PLANNER</small></span>
+      </a>
+      <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Tutup menu"><svg class="ic"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="side-profile">
+      <div class="profile-avatar" id="profileAvatar">B</div>
+      <div class="profile-meta"><b id="profileName">Your space</b><small id="profileSub">Personal workspace</small></div>
+    </div>
+    <div class="side-label">PERENCANAAN</div>
+    <nav class="side-nav" aria-label="Menu workspace">
+      <button class="side-link active" type="button" data-view="overview"><i><svg class="ic"><use href="#i-grid"></use></svg></i><span>Ringkasan <small>Overview</small></span></button>
+      <button class="side-link" type="button" data-view="venue"><i><svg class="ic"><use href="#i-home"></use></svg></i><span>Venue &amp; Aula <small>20 curated spaces</small></span></button>
+      <button class="side-link" type="button" data-view="services"><i><svg class="ic"><use href="#i-sparkle"></use></svg></i><span>Layanan Tambahan <small>Wedding essentials</small></span></button>
+      <button class="side-link" type="button" data-view="checklist"><i><svg class="ic"><use href="#i-checklist"></use></svg></i><span>Checklist <small>To-do list</small></span></button>
+      <button class="side-link" type="button" data-view="guests"><i><svg class="ic"><use href="#i-users"></use></svg></i><span>Daftar Tamu <small>Guest list &amp; RSVP</small></span></button>
+      <button class="side-link" type="button" data-view="budget"><i><svg class="ic"><use href="#i-wallet"></use></svg></i><span>Perencana Budget <small>Budget planner</small></span></button>
+      <button class="side-link" type="button" data-view="vendors"><i><svg class="ic"><use href="#i-briefcase"></use></svg></i><span>Vendor Tracker <small>Vendor directory</small></span></button>
+      <button class="side-link" type="button" data-view="agenda"><i><svg class="ic"><use href="#i-calendar"></use></svg></i><span>Agenda Persiapan <small>Tenggat, fitting, dan hari H</small></span></button>
+      <button class="side-link" type="button" data-view="rundown"><i><svg class="ic"><use href="#i-clock"></use></svg></i><span>Rundown Hari H <small>Event timeline</small></span></button>
+      <button class="side-link" type="button" data-view="studio"><i><svg class="ic"><use href="#i-sparkle"></use></svg></i><span>Tema &amp; Busana <small>Pilihan, estimasi, dan fitting</small></span></button>
+      <button class="side-link" type="button" data-view="moodboard"><i><svg class="ic"><use href="#i-image"></use></svg></i><span>Moodboard <small>Inspiration board</small></span></button>
+      <button class="side-link" type="button" data-view="seating"><i><svg class="ic"><use href="#i-table"></use></svg></i><span>Denah Duduk <small>Seating chart</small></span></button>
+      <button class="side-link" type="button" data-view="invite"><i><svg class="ic"><use href="#i-mail"></use></svg></i><span>Undangan Digital <small>Digital invitation</small></span></button>
+      <button class="side-link" type="button" data-view="transactions"><i><svg class="ic"><use href="#i-receipt"></use></svg></i><span>Riwayat Transaksi <small>Transactions</small></span></button>
+      <button class="side-link" type="button" data-view="settings"><i><svg class="ic"><use href="#i-settings"></use></svg></i><span>Pengaturan <small>Settings</small></span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="plan-card">
+        <span class="eyebrow">YOUR PLAN</span>
+        <b id="planName">Intimate</b>
+        <small id="planNote">Paket gratis · upgrade kapan saja</small>
+        <button class="btn btn-white btn-sm" id="sidePlanBtn" type="button">Upgrade paket ↗</button>
+      </div>
+      <button class="side-link" type="button" id="backToSite"><i><svg class="ic"><use href="#i-back"></use></svg></i><span>Kembali ke Website</span></button>
+      <button class="side-link logout" type="button" id="logout"><i><svg class="ic"><use href="#i-logout"></use></svg></i><span>Keluar / Sign out</span></button>
+    </div>
+  </aside>
+
+  <div class="work-main">
+    <header class="work-topbar">
+      <button class="menu-toggle side-toggle" id="sideToggle" type="button" aria-label="Buka menu workspace" aria-expanded="false"><svg class="ic"><use href="#i-menu"></use></svg></button>
+      <div class="page-heading"><span class="eyebrow" id="viewEyebrow">YOUR WEDDING, YOUR WAY</span><h1 id="viewTitle" tabindex="-1">Ringkasan</h1></div>
+      <div class="work-actions">
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"></use></svg>
+          <input id="globalSearch" type="search" placeholder="Cari tugas, tamu, vendor..." aria-label="Cari di workspace" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+          <div class="search-results hidden" id="searchResults"></div>
+        </div>
+        <button class="icon-btn has-badge" id="bellBtn" type="button" aria-label="Notifikasi" aria-expanded="false"><svg class="ic"><use href="#i-bell"></use></svg><i id="bellBadge">0</i></button>
+        <button class="icon-btn theme-toggle" id="themeToggle2" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <svg class="ic ic-sun"><use href="#i-sun"></use></svg>
+          <svg class="ic ic-moon"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn" id="printBtn" type="button" aria-label="Cetak halaman" title="Cetak halaman"><svg class="ic"><use href="#i-printer"></use></svg></button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="Bantuan" title="Bantuan"><svg class="ic"><use href="#i-info"></use></svg></button>
+        <div class="top-user">
+          <span id="topInitial">B</span>
+          <div><b id="topUserName">Your name</b><small id="topUserPlan">Wedding organizer</small></div>
+        </div>
+      </div>
+      <div class="notif-panel hidden" id="notifPanel" role="dialog" aria-label="Notifikasi">
+        <div class="notif-head"><b>Pengingat</b><small id="notifCount">0 item</small></div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+    </header>
+    <main class="work-content" id="viewContent"></main>
+  </div>
+</div>
+
+<!-- ============ PUBLIC INVITATION ============ -->
+<div class="invite-page hidden" id="invitePage">
+  <div class="invite-navigation no-print">
+    <span class="brand"><span class="brand-symbol">B</span><span><b>birawa</b><small>WEDDING JOURNAL</small></span></span>
+    <button class="btn btn-ghost btn-sm" id="inviteBack" type="button"><svg class="ic"><use href="#i-back"></use></svg> Kembali</button>
+  </div>
+  <div id="inviteContent"></div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-backdrop" id="authModal" aria-hidden="true">
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-x" type="button" data-close="authModal" aria-label="Tutup">×</button>
+    <div class="auth-visual">
+      <div class="auth-visual-image"></div>
+      <div class="auth-visual-caption">
+        <span>BIRAWA</span>
+        <h2>Ruang untuk<br><em>hari bahagiamu.</em></h2>
+      </div>
+    </div>
+    <div class="auth-side">
+      <div class="brand"><span class="brand-symbol">B</span><span><b>birawa</b><small>WEDDING PLANNER</small></span></div>
+      <div class="auth-tabs" role="tablist" aria-label="Pilih masuk atau daftar">
+        <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true">Masuk</button>
+        <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false">Daftar</button>
+      </div>
+      <h2 id="authTitle">Selamat datang kembali.</h2>
+      <p id="authSubtitle">Masuk untuk melanjutkan rencana istimewamu.</p>
+      <form id="authForm" novalidate>
+        <div class="field hidden" id="nameField">
+          <label for="authName">Nama lengkap</label>
+          <input id="authName" autocomplete="name" placeholder="Nama kamu">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="field">
+          <label for="authPassword">Kata sandi</label>
+          <div class="pass-wrap">
+            <input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter" required>
+            <button type="button" class="pass-toggle" id="passToggle" aria-label="Tampilkan password"><svg class="ic"><use href="#i-eye"></use></svg></button>
+          </div>
+        </div>
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+        <label class="check-row"><input type="checkbox" id="rememberMe" checked> Ingat email di perangkat ini</label>
+        <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Masuk <svg class="ic"><use href="#i-arrow"></use></svg></button>
+        <div class="or"><span>atau</span></div>
+        <button class="btn btn-outline btn-block" id="authDemo" type="button">Lihat workspace contoh <svg class="ic"><use href="#i-sparkle"></use></svg></button>
+        <small class="fine-print">Akun dan data tersimpan di browser perangkat ini.</small>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="formModal" aria-hidden="true">
+  <div class="form-modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <button class="modal-x" type="button" data-close="formModal" aria-label="Tutup">×</button>
+    <span class="eyebrow" id="formEyebrow">YOUR DETAILS</span>
+    <h2 id="formTitle">Tambahkan detail</h2>
+    <p class="form-hint" id="formHint"></p>
+    <form id="entityForm" novalidate>
+      <div class="form-grid" id="dynamicFields"></div>
+      <button class="btn btn-primary btn-block" type="submit">Simpan Perubahan <svg class="ic"><use href="#i-arrow"></use></svg></button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+  <div class="form-modal payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <button class="modal-x" type="button" data-close="paymentModal" aria-label="Tutup">×</button>
+    <h2 id="paymentTitle">Konfirmasi <em>paket.</em></h2>
+    <p class="form-hint" id="paymentDescription">Paket pilihanmu</p>
+    <div class="payment-summary">
+      <div><small>PAKET</small><b id="paymentPlanName">Signature</b></div>
+      <div><small>TOTAL</small><b id="paymentAmount">Rp0</b><small id="paymentSavings" hidden></small></div>
+    </div>
+    <form id="paymentForm" novalidate>
+      <div class="field"><label for="paymentMethod">Metode pembayaran / Payment method</label>
+        <select id="paymentMethod"><option>Virtual Account (Demo)</option><option>E-Wallet (Demo)</option><option>Kartu Debit/Kredit (Demo)</option></select>
+      </div>
+      <div class="field"><label for="paymentName">Nama pemilik / Account name</label><input id="paymentName" required autocomplete="name"></div>
+      <button class="btn btn-primary btn-block" type="submit">Konfirmasi Pembayaran Demo <svg class="ic"><use href="#i-arrow"></use></svg></button>
+    </form>
+    <small class="fine-print">Tidak ada uang sungguhan yang ditagihkan.</small>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+  <div class="form-modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <span class="confirm-icon" id="confirmIcon"><svg class="ic"><use href="#i-alert"></use></svg></span>
+    <h2 id="confirmTitle">Hapus data ini?</h2>
+    <p class="form-hint" id="confirmText">Tindakan ini tidak dapat dibatalkan.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirmNo" type="button">Batal</button>
+      <button class="btn btn-danger" id="confirmYes" type="button">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Galeri foto">
+    <button class="modal-x lightbox-x" type="button" data-close="lightbox" aria-label="Tutup">×</button>
+    <button class="lightbox-nav prev" id="lbPrev" type="button" aria-label="Sebelumnya"><svg class="ic"><use href="#i-back"></use></svg></button>
+    <figure class="lightbox-figure"><div class="lightbox-img" id="lbImage"></div><figcaption id="lbCaption"></figcaption></figure>
+    <button class="lightbox-nav next" id="lbNext" type="button" aria-label="Berikutnya"><svg class="ic"><use href="#i-arrow"></use></svg></button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="receiptModal" aria-hidden="true">
+  <div class="form-modal receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <button class="modal-x" type="button" data-close="receiptModal" aria-label="Tutup">×</button>
+    <span class="eyebrow">PAYMENT RECEIPT</span>
+    <h2 id="receiptTitle">Bukti transaksi</h2>
+    <div id="receiptBody"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" type="button" data-close="receiptModal">Tutup</button>
+      <button class="btn btn-primary" id="receiptPrint" type="button"><svg class="ic"><use href="#i-printer"></use></svg> Cetak</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" aria-hidden="true">
+  <div class="form-modal help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button class="modal-x" type="button" data-close="helpModal" aria-label="Tutup">×</button>
+    <span class="eyebrow">A LITTLE GUIDE</span>
+    <h2 id="helpTitle">Selamat datang di <em>workspace.</em></h2>
+    <p class="form-hint">Beberapa hal yang bisa kamu lakukan di sini:</p>
+    <ul class="help-list">
+      <li><span><svg class="ic"><use href="#i-grid"></use></svg></span><div><b>Ringkasan</b><p>Lihat progres, sisa anggaran, countdown, dan pengingat dalam satu layar.</p></div></li>
+      <li><span><svg class="ic"><use href="#i-checklist"></use></svg></span><div><b>Checklist &amp; Budget</b><p>Tambah, ubah, filter, dan tandai tugas atau pengeluaran. Data langsung tersimpan.</p></div></li>
+      <li><span><svg class="ic"><use href="#i-users"></use></svg></span><div><b>Tamu &amp; Denah Duduk</b><p>Kelola RSVP, impor/ekspor CSV, lalu tempatkan tamu ke meja.</p></div></li>
+      <li><span><svg class="ic"><use href="#i-mail"></use></svg></span><div><b>Undangan Digital</b><p>Bagikan tautan undangan, unduh kalender, dan terima konfirmasi RSVP.</p></div></li>
+    </ul>
+    <div class="help-keys"><span><kbd>Ctrl</kbd> + <kbd>K</kbd> cari cepat</span><span><kbd>Esc</kbd> tutup jendela</span></div>
+  </div>
+</div>
+
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+  // Tetap buka halaman jika berkas aplikasi gagal dimuat.
+  window.setTimeout(function () { document.getElementById('loader').classList.add('done'); }, 3200);
+</script>
+<script src="script.js"></script>
+</body>
+</html>
